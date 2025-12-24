@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami | Scaffolding Juanda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#F59E0B', dark: '#1F2937' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    animation: { 'fade-up': 'fadeUp 0.8s ease-out forwards' },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-pattern {
+            background-image: radial-gradient(#F59E0B 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen">
+
+    <header class="relative bg-dark py-24 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/80 to-transparent"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="opacity-0 animate-fade-up text-4xl md:text-5xl font-extrabold text-white mb-4">
+                Tentang <span class="text-primary">Scaffolding Juanda</span>
+            </h1>
+            <p class="opacity-0 animate-fade-up text-gray-300 max-w-2xl mx-auto text-lg" style="animation-delay: 0.2s;">
+                Berdedikasi sejak lama untuk menyediakan solusi konstruksi yang aman dan efisien di Kalimantan Timur.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-16 relative">
+        <div class="absolute inset-0 bg-pattern pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div class="animate-fade-up" style="animation-delay: 0.4s;">
+                    <div class="inline-block px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">Profil Kami</div>
+                    <h2 class="text-3xl font-extrabold text-gray-900 mb-6 leading-tight">Mitra Terpercaya untuk Keselamatan Proyek Anda</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                        Scaffolding Juanda hadir untuk menjawab kebutuhan alat konstruksi yang aman dan efisien. Kami memahami bahwa keselamatan kerja (K3) adalah prioritas utama. Oleh karena itu, kami hanya menyewakan unit scaffolding yang terawat, kokoh, dan memenuhi standar kelayakan.
+                    </p>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 mt-8">
+                        <h3 class="font-bold text-gray-900 mb-6 text-xl">Kontak Langsung</h3>
+                        <ul class="space-y-6">
+                            <li class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xl flex-shrink-0"><i class="fa-solid fa-map-location-dot"></i></div>
+                                <div>
+                                    <p class="font-bold text-gray-900">Alamat Gudang</p>
+                                    <p class="text-gray-600">Jl. Juanda 1B No.43C, Samarinda, Kalimantan Timur.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xl flex-shrink-0"><i class="fa-brands fa-whatsapp"></i></div>
+                                <div>
+                                    <p class="font-bold text-gray-900">Layanan Pelanggan</p>
+                                    <p class="text-gray-600">0812-9829-6999 <br> <span class="text-sm text-gray-400">(Bpk. Muhammad Nur Abdillah)</span></p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="h-[500px] bg-gray-200 rounded-2xl overflow-hidden shadow-2xl relative animate-fade-up border-4 border-white" style="animation-delay: 0.6s;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.6698941786967!2d117.13968231475396!3d-0.4948709996383637!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2df67f0f6b32873d%3A0x1234567890abcdef!2sJl.%20Juanda%201B%20No.43c%2C%20Air%20Hitam%2C%20Kec.%20Samarinda%20Ulu%2C%20Kota%20Samarinda%2C%20Kalimantan%20Timur%2075124!5e0!3m2!1sid!2sid!4v1620000000000!5m2!1sid!2sid" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="fixed bottom-8 right-8 bg-dark text-primary w-12 h-12 rounded-full shadow-2xl flex items-center justify-center transform translate-y-20 opacity-0 transition-all duration-500 z-40 hover:bg-black hover:scale-110 border border-gray-700">
+        <i class="fa-solid fa-arrow-up text-xl"></i>
+    </button>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        const backToTopBtn = document.getElementById("backToTop");
+        window.onscroll = () => {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.classList.remove("translate-y-20", "opacity-0");
+            } else {
+                backToTopBtn.classList.add("translate-y-20", "opacity-0");
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan & Syarat | Scaffolding Juanda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#F59E0B', dark: '#1F2937' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    animation: { 'fade-up': 'fadeUp 0.8s ease-out forwards' },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-pattern {
+            background-image: radial-gradient(#F59E0B 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen">
+
+    <header class="relative bg-dark py-24 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/80 to-transparent"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="opacity-0 animate-fade-up text-4xl md:text-5xl font-extrabold text-white mb-4">
+                Layanan & <span class="text-primary">Ketentuan</span>
+            </h1>
+            <p class="opacity-0 animate-fade-up text-gray-300 max-w-2xl mx-auto text-lg" style="animation-delay: 0.2s;">
+                Transparansi adalah kunci kerjasama kami. Pahami syarat sewa demi kelancaran proyek Anda.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-16 relative">
+        <div class="absolute inset-0 bg-pattern pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="bg-white border-l-4 border-primary p-6 mb-12 rounded-r-lg shadow-sm animate-fade-up" style="animation-delay: 0.4s;">
+                <p class="text-gray-700 font-medium flex items-center">
+                    <i class="fa-solid fa-circle-info text-primary mr-3 text-xl"></i>
+                    Informasi berikut mengacu pada standar Perjanjian Sewa Scaffolding Juanda.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group animate-fade-up" style="animation-delay: 0.5s;">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa-regular fa-calendar-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Periode Sewa</h3>
+                    <p class="text-gray-500 leading-relaxed">
+                        Sewa dihitung <strong>per bulan (30 hari)</strong>. Untuk sewa harian, minimal pemakaian 10 hari. Pembayaran dilakukan di muka (lunas/deposit) sebelum pengiriman.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group animate-fade-up" style="animation-delay: 0.6s;">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Mobilisasi & Demobilisasi</h3>
+                    <p class="text-gray-500 leading-relaxed">
+                        Biaya antar dan jemput ditanggung sepenuhnya oleh penyewa. Kami dapat membantu menyediakan armada, atau Anda bisa mengambil sendiri di gudang.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group animate-fade-up" style="animation-delay: 0.7s;">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-id-card-clip"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Jaminan Keamanan</h3>
+                    <p class="text-gray-500 leading-relaxed">
+                        Wajib menyertakan <strong>KTP Asli</strong> atau Deposit Uang sebagai jaminan selama masa sewa. Penyewa bertanggung jawab atas kerusakan/kehilangan alat.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group animate-fade-up" style="animation-delay: 0.8s;">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Overtime & Perpanjangan</h3>
+                    <p class="text-gray-500 leading-relaxed">
+                        Keterlambatan pengembalian lebih dari 15 hari akan dihitung otomatis sebagai perpanjangan sewa 1 bulan penuh.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="fixed bottom-8 right-8 bg-dark text-primary w-12 h-12 rounded-full shadow-2xl flex items-center justify-center transform translate-y-20 opacity-0 transition-all duration-500 z-40 hover:bg-black hover:scale-110 border border-gray-700">
+        <i class="fa-solid fa-arrow-up text-xl"></i>
+    </button>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        const backToTopBtn = document.getElementById("backToTop");
+        window.onscroll = () => {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.classList.remove("translate-y-20", "opacity-0");
+            } else {
+                backToTopBtn.classList.add("translate-y-20", "opacity-0");
+            }
+        };
+    </script>
+</body>
+</html>

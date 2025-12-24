@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk | Scaffolding Juanda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F59E0B',
+                        primaryHover: '#D97706',
+                        dark: '#1F2937',
+                        light: '#F9FAFB'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    animation: { 'fade-up': 'fadeUp 0.8s ease-out forwards' },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-pattern {
+            background-image: radial-gradient(#F59E0B 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- HERO SECTION -->
+    <header class="relative bg-dark py-24 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/80 to-transparent"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="opacity-0 animate-fade-up text-4xl md:text-5xl font-extrabold text-white mb-4">
+                Katalog <span class="text-primary">Sewa Lengkap</span>
+            </h1>
+            <p class="opacity-0 animate-fade-up text-gray-300 max-w-2xl mx-auto text-lg" style="animation-delay: 0.2s;">
+                Pilih alat scaffolding berkualitas dengan harga sewa kompetitif per bulan.
+            </p>
+        </div>
+    </header>
+
+    <!-- CONTENT SECTION -->
+    <section class="py-16 relative">
+        <div class="absolute inset-0 bg-pattern pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Filter Kategori -->
+            <div class="flex flex-wrap gap-3 justify-center mb-12 opacity-0 animate-fade-up" style="animation-delay: 0.4s;">
+                <button onclick="filterProduk('all')" class="filter-btn bg-dark text-white px-6 py-2.5 rounded-full text-sm font-bold shadow-lg transform hover:-translate-y-1 transition-all">Semua</button>
+                <button onclick="filterProduk('frame')" class="filter-btn bg-white text-gray-600 border border-gray-200 px-6 py-2.5 rounded-full text-sm font-bold hover:bg-gray-50 hover:border-primary hover:text-primary transition-all">Main Frame</button>
+                <button onclick="filterProduk('aksesoris')" class="filter-btn bg-white text-gray-600 border border-gray-200 px-6 py-2.5 rounded-full text-sm font-bold hover:bg-gray-50 hover:border-primary hover:text-primary transition-all">Aksesoris</button>
+                <button onclick="filterProduk('support')" class="filter-btn bg-white text-gray-600 border border-gray-200 px-6 py-2.5 rounded-full text-sm font-bold hover:bg-gray-50 hover:border-primary hover:text-primary transition-all">Support</button>
+                <button onclick="filterProduk('deck')" class="filter-btn bg-white text-gray-600 border border-gray-200 px-6 py-2.5 rounded-full text-sm font-bold hover:bg-gray-50 hover:border-primary hover:text-primary transition-all">Deck & Tangga</button>
+            </div>
+
+            <!-- Grid Produk -->
+            <div id="produk-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Javascript Injection -->
+            </div>
+        </div>
+    </section>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="fixed bottom-8 right-8 bg-dark text-primary w-12 h-12 rounded-full shadow-2xl flex items-center justify-center transform translate-y-20 opacity-0 transition-all duration-500 z-40 hover:bg-black hover:scale-110 border border-gray-700">
+        <i class="fa-solid fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProduk(productsDB);
+            
+            // Scroll Logic
+            const backToTopBtn = document.getElementById("backToTop");
+            window.onscroll = () => {
+                if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                    backToTopBtn.classList.remove("translate-y-20", "opacity-0");
+                } else {
+                    backToTopBtn.classList.add("translate-y-20", "opacity-0");
+                }
+            };
+        });
+
+        function renderProduk(data) {
+            const container = document.getElementById('produk-grid');
+            container.innerHTML = '';
+            const formatRupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
+
+            data.forEach((item, index) => {
+                // Animasi staggered fade in untuk item
+                const delay = index * 100; 
+                container.innerHTML += `
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 flex flex-col group overflow-hidden transform hover:-translate-y-2 relative animate-fade-up" style="animation-delay: ${delay}ms; animation-fill-mode: backwards;">
+                    <div class="h-64 overflow-hidden relative bg-gray-100">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button onclick="addToCart(${item.id})" class="bg-primary text-dark font-bold px-6 py-2 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 hover:bg-white">
+                                + Keranjang
+                            </button>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                             <span class="bg-dark/80 backdrop-blur-sm text-white text-[10px] px-2 py-1 rounded font-bold uppercase tracking-wider">${item.category}</span>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col relative z-10 bg-white">
+                        <h3 class="text-lg font-bold text-gray-900 mb-1 group-hover:text-primary transition-colors leading-tight">${item.name}</h3>
+                        <div class="mt-auto pt-4 flex justify-between items-end border-t border-gray-50 mt-4">
+                            <div>
+                                <p class="text-xs text-gray-400">Harga Sewa</p>
+                                <p class="text-lg font-bold text-gray-800">${formatRupiah(item.price)}<span class="text-xs font-normal text-gray-400">/bln</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+        }
+
+        function filterProduk(kategori) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.className = "filter-btn bg-white text-gray-600 border border-gray-200 px-6 py-2.5 rounded-full text-sm font-bold hover:bg-gray-50 hover:border-primary hover:text-primary transition-all";
+            });
+            event.target.className = "filter-btn bg-dark text-white px-6 py-2.5 rounded-full text-sm font-bold shadow-lg transform scale-105 transition-all";
+
+            if(kategori === 'all') renderProduk(productsDB);
+            else renderProduk(productsDB.filter(p => p.category === kategori));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scaffolding Juanda - Sewa Scaffolding Samarinda</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Warna & Animasi -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F59E0B', // Kuning Konstruksi
+                        primaryHover: '#D97706',
+                        dark: '#1F2937',    // Abu Gelap
+                        light: '#F9FAFB'    // Abu Sangat Terang
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.8s ease-out forwards',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Pattern Background Halus */
+        .bg-pattern {
+            background-image: radial-gradient(#F59E0B 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+        /* Utilitas Custom */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen relative">
+
+    <!-- NAVBAR akan diinject oleh main.js -->
+
+    <!-- HERO SECTION (Updated: Animasi & Interaktif) -->
+    <section class="relative h-screen min-h-[600px] flex items-center bg-dark overflow-hidden group">
+        <!-- Background Image dengan efek Parallax ringan -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1599708153386-62e558a436ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+                 alt="Construction Site" 
+                 class="w-full h-full object-cover opacity-40 transition-transform duration-[20s] ease-linear group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center lg:text-left w-full">
+            <div class="lg:w-2/3">
+                <div class="opacity-0 animate-fade-up" style="animation-delay: 0.1s;">
+                    <span class="inline-flex items-center gap-2 py-1 px-3 rounded-full bg-primary/20 text-primary font-bold text-sm mb-6 border border-primary/50 backdrop-blur-sm">
+                        <i class="fa-solid fa-helmet-safety"></i> Mitra Konstruksi Terpercaya Samarinda
+                    </span>
+                </div>
+                
+                <h1 class="opacity-0 animate-fade-up text-5xl sm:text-6xl md:text-7xl font-extrabold text-white leading-tight mb-6" style="animation-delay: 0.3s;">
+                    Sewa Scaffolding <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-yellow-200">Aman & Berkualitas</span>
+                </h1>
+                
+                <p class="opacity-0 animate-fade-up mt-4 max-w-lg mx-auto lg:mx-0 text-xl text-gray-300 leading-relaxed mb-8" style="animation-delay: 0.5s;">
+                    Solusi lengkap kebutuhan steger proyek Anda. Harga kompetitif, unit terawat, dan layanan antar-jemput siap mendukung kelancaran pembangunan.
+                </p>
+                
+                <div class="opacity-0 animate-fade-up flex flex-col sm:flex-row gap-4 justify-center lg:justify-start" style="animation-delay: 0.7s;">
+                    <a href="produk.html" class="px-8 py-4 bg-primary text-dark font-bold rounded-lg hover:bg-yellow-400 transform hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(245,158,11,0.3)] transition-all duration-300 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-list-check"></i> Lihat Katalog
+                    </a>
+                    <a href="https://wa.me/6281298296999" target="_blank" class="px-8 py-4 border-2 border-gray-500 text-white font-bold rounded-lg hover:bg-white hover:text-dark hover:border-white transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Hubungi Kami
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce-slow opacity-70 hidden md:block">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- STATS BAR (Updated: Hover Effects) -->
+    <div class="bg-primary relative z-20 shadow-2xl -mt-8 mx-4 lg:mx-auto max-w-7xl rounded-xl overflow-hidden">
+        <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-yellow-600/20 text-center text-dark bg-gradient-to-r from-yellow-500 to-primary">
+            <div class="p-6 group hover:bg-black/5 transition duration-300 cursor-default">
+                <div class="text-3xl font-extrabold group-hover:scale-110 transition-transform duration-300">1000+</div>
+                <div class="text-xs font-bold uppercase tracking-wider opacity-80 mt-1">Unit Ready</div>
+            </div>
+            <div class="p-6 group hover:bg-black/5 transition duration-300 cursor-default">
+                <div class="text-3xl font-extrabold group-hover:scale-110 transition-transform duration-300">Samarinda</div>
+                <div class="text-xs font-bold uppercase tracking-wider opacity-80 mt-1">Lokasi Utama</div>
+            </div>
+            <div class="p-6 group hover:bg-black/5 transition duration-300 cursor-default">
+                <div class="text-3xl font-extrabold group-hover:scale-110 transition-transform duration-300">24 Jam</div>
+                <div class="text-xs font-bold uppercase tracking-wider opacity-80 mt-1">Respon Cepat</div>
+            </div>
+            <div class="p-6 group hover:bg-black/5 transition duration-300 cursor-default">
+                <div class="text-3xl font-extrabold group-hover:scale-110 transition-transform duration-300">SNI</div>
+                <div class="text-xs font-bold uppercase tracking-wider opacity-80 mt-1">Standar Keamanan</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PREVIEW PRODUK (Updated: Card Modern) -->
+    <section class="py-24 bg-light relative">
+        <div class="absolute inset-0 bg-pattern"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-primary font-bold tracking-wider uppercase text-sm">Pilihan Kontraktor</span>
+                <h2 class="mt-2 text-4xl font-extrabold text-gray-900">Produk Paling Dicari</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Grid 4 Produk Unggulan -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12" id="featured-products">
+                <!-- Javascript Injection dengan Desain Baru -->
+            </div>
+
+            <div class="text-center">
+                <a href="produk.html" class="group inline-flex items-center px-8 py-3 text-base font-bold rounded-full text-gray-700 bg-white border-2 border-gray-200 hover:border-primary hover:text-primary transition-all duration-300 shadow-sm hover:shadow-lg">
+                    Lihat Semua Produk 
+                    <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAYANAN / WHY US (Updated: Interactive List) -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-20 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 leading-tight">
+                        Kenapa Proyek Besar Memilih <span class="text-primary">Scaffolding Juanda?</span>
+                    </h2>
+                    <p class="text-gray-500 text-lg mb-8">
+                        Kami tidak hanya menyewakan alat, tapi memberikan solusi efisiensi dan keamanan untuk kelancaran proyek Anda.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <!-- Feature 1 -->
+                        <div class="flex p-4 rounded-xl hover:bg-yellow-50 border border-transparent hover:border-yellow-200 transition-all duration-300 group cursor-default">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                    <i class="fa-regular fa-clock text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-bold text-gray-900">Sewa Fleksibel & Mudah</h3>
+                                <p class="mt-1 text-gray-500 text-sm">Minimal sewa 1 bulan. Bisa perpanjang otomatis tanpa ribet administrasi ulang.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 2 -->
+                        <div class="flex p-4 rounded-xl hover:bg-yellow-50 border border-transparent hover:border-yellow-200 transition-all duration-300 group cursor-default">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                    <i class="fa-solid fa-truck-fast text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-bold text-gray-900">Siap Antar-Jemput</h3>
+                                <p class="mt-1 text-gray-500 text-sm">Tim kami siap memobilisasi alat ke lokasi proyek Anda di seluruh Samarinda.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 3 -->
+                        <div class="flex p-4 rounded-xl hover:bg-yellow-50 border border-transparent hover:border-yellow-200 transition-all duration-300 group cursor-default">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-bold text-gray-900">Kondisi Alat Prima</h3>
+                                <p class="mt-1 text-gray-500 text-sm">Scaffolding rutin dirawat dan dicek kelayakannya demi keselamatan pekerja.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pl-4">
+                        <a href="layanan.html" class="text-primary font-bold hover:text-dark transition flex items-center gap-2 group">
+                            Baca Syarat & Ketentuan Lengkap 
+                            <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-primary rounded-2xl opacity-20 group-hover:opacity-40 blur-lg transition duration-500"></div>
+                    <img class="relative rounded-2xl shadow-2xl transform transition duration-500 group-hover:scale-[1.01]" 
+                         src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="Scaffolding installation">
+                         
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-xl border-l-4 border-primary hidden md:block animate-bounce-slow">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-headset text-3xl text-primary"></i>
+                            <div>
+                                <p class="text-xs text-gray-500 font-bold uppercase">Butuh Bantuan?</p>
+                                <p class="font-bold text-dark">0812-9829-6999</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTOFOLIO PREVIEW (Updated: Hover Overlay) -->
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-extrabold text-gray-900 mb-2">Galeri Proyek</h2>
+            <p class="text-gray-500 mb-12 max-w-2xl mx-auto">Kami telah mendukung berbagai jenis konstruksi mulai dari perumahan hingga gedung bertingkat.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <!-- Item 1 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg h-72 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1588411393988-e99d3278dc76?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-left">
+                        <span class="text-primary text-xs font-bold uppercase tracking-wider mb-1 transform translate-y-4 group-hover:translate-y-0 transition duration-300">Konstruksi</span>
+                        <h3 class="text-white font-bold text-xl transform translate-y-4 group-hover:translate-y-0 transition duration-300 delay-75">Gedung Bertingkat</h3>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg h-72 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-left">
+                        <span class="text-primary text-xs font-bold uppercase tracking-wider mb-1 transform translate-y-4 group-hover:translate-y-0 transition duration-300">Renovasi</span>
+                        <h3 class="text-white font-bold text-xl transform translate-y-4 group-hover:translate-y-0 transition duration-300 delay-75">Interior & Eksterior</h3>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg h-72 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-left">
+                        <span class="text-primary text-xs font-bold uppercase tracking-wider mb-1 transform translate-y-4 group-hover:translate-y-0 transition duration-300">Residential</span>
+                        <h3 class="text-white font-bold text-xl transform translate-y-4 group-hover:translate-y-0 transition duration-300 delay-75">Perumahan Cluster</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="proyek.html" class="inline-block px-10 py-3 bg-dark text-white font-bold rounded-lg hover:bg-gray-800 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                Lihat Galeri Lengkap
+            </a>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="py-20 bg-dark text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Siap Memulai Proyek Anda?</h2>
+            <p class="text-gray-300 mb-10 text-lg leading-relaxed">
+                Jangan ragu untuk berkonsultasi mengenai kebutuhan scaffolding. Tim kami siap memberikan estimasi biaya dan rekomendasi alat terbaik untuk efisiensi budget Anda.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://wa.me/6281298296999" target="_blank" class="px-8 py-4 bg-primary text-dark font-bold rounded-lg hover:bg-yellow-400 transition transform hover:scale-105 shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Chat WhatsApp
+                </a>
+                <a href="tentang.html" class="px-8 py-4 border border-gray-600 text-white font-bold rounded-lg hover:bg-white hover:text-dark transition flex items-center justify-center">
+                    Lokasi Gudang
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOMBOL KEMBALI KE ATAS (Back to Top) -->
+    <button id="backToTop" onclick="scrollToTop()" 
+        class="fixed bottom-8 right-8 bg-gray-900 text-yellow-500 w-12 h-12 rounded-full shadow-2xl flex items-center justify-center transform translate-y-20 opacity-0 transition-all duration-500 z-40 hover:bg-black hover:scale-110 cursor-pointer border border-gray-700 group">
+        <i class="fa-solid fa-arrow-up text-xl group-hover:-translate-y-1 transition-transform"></i>
+    </button>
+
+    <!-- SCRIPT (Load Data & Main Logic) -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+    
+    <script>
+        // --- 1. RENDER FEATURED PRODUCTS (Desain Card Baru) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('featured-products');
+            const formatRupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
+
+            if(typeof productsDB !== 'undefined') {
+                const featured = productsDB.slice(0, 4);
+                featured.forEach(item => {
+                    container.innerHTML += `
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 flex flex-col group overflow-hidden transform hover:-translate-y-2 relative">
+                        <div class="h-56 overflow-hidden relative bg-gray-100">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <!-- Overlay Button -->
+                            <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <button onclick="addToCart(${item.id})" class="bg-primary text-dark font-bold px-6 py-2 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 hover:bg-white">
+                                    + Keranjang
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col relative z-10 bg-white">
+                            <div class="mb-2">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 border border-gray-100 px-2 py-1 rounded bg-gray-50">${item.category}</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-1 group-hover:text-primary transition-colors">${item.name}</h3>
+                            <div class="mt-auto pt-4 flex justify-between items-end border-t border-gray-50 mt-4">
+                                <div>
+                                    <p class="text-xs text-gray-400">Harga Sewa</p>
+                                    <p class="text-lg font-bold text-gray-800">${formatRupiah(item.price)}<span class="text-xs font-normal text-gray-400">/bln</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                });
+            }
+        });
+
+        // --- 2. BACK TO TOP LOGIC ---
+        const backToTopBtn = document.getElementById("backToTop");
+
+        window.onscroll = function() {
+            // Muncul jika scroll lebih dari 300px
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.classList.remove("translate-y-20", "opacity-0");
+            } else {
+                backToTopBtn.classList.add("translate-y-20", "opacity-0");
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+    </script>
+</body>
+</html>
